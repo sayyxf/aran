@@ -1,0 +1,24 @@
+Aran (அரண்)
+Copyright 2026 Aran contributors
+
+Aran is an independent, clean-room implementation written from scratch in pure
+Python (standard library only), Java (Android framework APIs only), and vanilla
+HTML/CSS/JavaScript. It contains no source code copied from Ultron / Open
+Ultron or OpenJarvis.
+
+Architecture and product ideas were informed by the black-box source review of
+"Ultron (Open Ultron)" v1.1.0 by Nitish (https://github.com/codeWithNitish01),
+itself a derivative of OpenJarvis (https://github.com/open-jarvis/OpenJarvis),
+used under the Apache License, Version 2.0:
+
+  OpenJarvis
+  Copyright The OpenJarvis Authors and contributors.
+  Developed at Hazy Research and the Scaling Intelligence Lab, Stanford University.
+  Paper: "OpenJarvis: Personal AI, On Personal Devices".
+
+  Ultron (Open Ultron)
+  Copyright 2026 Nitish (https://github.com/codeWithNitish01)
+
+Aran is not affiliated with, endorsed by, or sponsored by the OpenJarvis
+authors, Stanford University, or the Open Ultron author. See
+docs/REVERSE_ENGINEERING.md for the analysis and the clean-room mapping.

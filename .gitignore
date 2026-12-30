@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local Aran runtime data and secrets
+.aran/
+keys.env
+.env
+*.local
+
+# CI / scratch build output
+/build/
+
+# Android: build intermediates, SDK jars, local signing key, IDE files
+android/build/
+android/sdk/*
+!android/sdk/README.md
+android/aran-release.keystore
+android/.keystore-pass
+android/local.properties
+android/dist/*.idsig
+*.jks
+*.keystore
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml

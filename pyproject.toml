@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aran"
+version = "0.1.0"
+description = "Aran — a local-first personal AI assistant with a neural-orb HUD (Python stdlib + standalone Android APK)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Aran contributors" }]
+keywords = ["assistant", "local-first", "voice", "llm", "ollama", "openai-compatible", "stdlib", "android", "apk"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Home Automation",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/sayyxf/aran"
+Repository = "https://github.com/sayyxf/aran"
+Issues = "https://github.com/sayyxf/aran/issues"
+Changelog = "https://github.com/sayyxf/aran/blob/main/CHANGELOG.md"
+Releases = "https://github.com/sayyxf/aran/releases"
+
+[project.scripts]
+aran = "aran.cli:main"
+
+[tool.setuptools]
+packages = ["aran"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+aran = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

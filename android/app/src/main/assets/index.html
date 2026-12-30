@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050a10">
+  <meta name="description" content="Aran — a local-first personal AI assistant">
+  <title>Aran — Local Assistant</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>ARAN</h1>
+        <p>local-first assistant</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="enginePill" class="pill" title="Engine status">connecting…</span>
+      <button id="voiceToggle" class="icon-btn active" type="button" title="Toggle spoken replies" aria-pressed="true" aria-label="Toggle spoken replies">🔊</button>
+      <button id="wakeToggle" class="icon-btn" type="button" title="Toggle hands-free wake word" aria-pressed="false" aria-label="Toggle hands-free wake word">◎</button>
+      <button id="demoBtn" class="ghost-btn" type="button">Orb demo</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="Assistant orb">
+      <div class="orb-wrap">
+        <div class="ring ring-a" aria-hidden="true"></div>
+        <div class="ring ring-b" aria-hidden="true"></div>
+        <canvas id="orb" aria-label="Animated neural orb"></canvas>
+        <div class="orb-label">
+          <span id="stateLabel">IDLE</span>
+          <span id="effortMeter" class="meter" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+      </div>
+      <div class="phase-line">
+        <span id="phaseText">Ready</span>
+        <span id="toolChip" class="tool-chip hidden"></span>
+      </div>
+      <p class="hint">Say “Aran…” with hands-free on, tap the mic, or type below.</p>
+    </section>
+
+    <section class="panel" aria-label="Conversation">
+      <div class="tabs" role="tablist">
+        <button class="tab active" type="button" data-tab="chat" role="tab" aria-selected="true">Chat</button>
+        <button class="tab" type="button" data-tab="activity" role="tab" aria-selected="false">Activity</button>
+        <button class="tab" type="button" data-tab="memory" role="tab" aria-selected="false">Memory</button>
+        <button id="newChatBtn" class="ghost-btn small" type="button">New chat</button>
+      </div>
+
+      <div id="chatTab" class="tab-body">
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div id="approvalSlot" class="approval-slot"></div>
+        <form id="composer" class="composer" autocomplete="off">
+          <button type="button" id="micBtn" class="mic-btn" title="Push to talk" aria-label="Push to talk">🎙</button>
+          <textarea id="input" rows="1" placeholder="Ask Aran anything…" aria-label="Message"></textarea>
+          <button type="submit" id="sendBtn" class="send-btn">Send</button>
+        </form>
+      </div>
+
+      <div id="activityTab" class="tab-body hidden">
+        <div class="activity-head">
+          <h2>Recent actions</h2>
+          <button id="refreshActivity" class="ghost-btn small" type="button">Refresh</button>
+        </div>
+        <div id="actionsList" class="list"></div>
+      </div>
+
+      <div id="memoryTab" class="tab-body hidden">
+        <div class="activity-head">
+          <h2>Memory</h2>
+          <button id="refreshMemory" class="ghost-btn small" type="button">Refresh</button>
+        </div>
+        <h3>Saved facts</h3>
+        <div id="memoryList" class="list"></div>
+        <h3>Reminders</h3>
+        <div id="reminderList" class="list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Localhost only · secrets are redacted before any cloud model sees them</span>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
